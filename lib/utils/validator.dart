@@ -1,5 +1,5 @@
 class Validator {
-  static String? email(String? value) {
+  String? email(String? value) {
     if (value == null || value.isEmpty) {
       return 'Email is required';
     }
@@ -9,7 +9,7 @@ class Validator {
     return null;
   }
 
-  static String? password(String? value) {
+  String? password(String? value) {
     if (value == null || value.isEmpty) {
       return 'Password is required';
     }

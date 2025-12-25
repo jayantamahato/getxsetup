@@ -50,18 +50,17 @@ class HttpClient {
               );
             }
             Map<String, dynamic> data = response.data;
-
-            if (data['status'] == 'success') {
+            if (data['users'] != null) {
               return AppResult<T>(
                 success: fromJson != null
-                    ? AppSuccess<T>(data: fromJson(data['data']))
+                    ? AppSuccess<T>(data: fromJson(data))
                     : AppSuccess<T>(data: true as T),
               );
             } else {
               return AppResult<T>(
                 error: AppError(
                   title: 'Error',
-                  message: data['message'],
+                  message: data['message'] ?? 'No message found from server',
                   errorType: ErrorType.server,
                 ),
               );
@@ -91,7 +90,7 @@ class HttpClient {
               return AppResult<T>(
                 error: AppError(
                   title: 'Error',
-                  message: data['message'],
+                  message: data['message'] ?? 'No message found from server',
                   errorType: ErrorType.server,
                 ),
               );
@@ -162,7 +161,7 @@ class HttpClient {
       if (e is DioException) {
         return AppResult<T>(
           error: AppError(
-            title: 'Error',
+            title: 'Network Error',
             message: e.response?.data['message'],
             errorType: ErrorType.server,
           ),
@@ -170,7 +169,7 @@ class HttpClient {
       }
       return AppResult<T>(
         error: AppError(
-          title: 'Error',
+          title: 'App Error',
           message: e.toString(),
           errorType: ErrorType.model,
         ),

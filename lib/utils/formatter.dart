@@ -1,57 +1,66 @@
 import 'package:intl/intl.dart';
 
 class Formatter {
-  static final DateTime _today = DateTime.now();
+  final DateTime _today = DateTime.now();
   //date
-  static String date({DateTime? date, String format = 'dd/MM/yyyy'}) {
+  String date({DateTime? date, String format = 'dd/MM/yyyy'}) {
     DateFormat formatter = DateFormat(format);
     if (date == null) return formatter.format(_today);
     return formatter.format(date);
   }
 
-  static String time({DateTime? date, String format = 'hh:mm a'}) {
+  String time({DateTime? date, String format = 'hh:mm a'}) {
     DateFormat formatter = DateFormat(format);
     if (date == null) return formatter.format(_today);
     return formatter.format(date);
   }
 
-  static String dateWithTime({
-    DateTime? date,
-    String format = 'dd/MM/yyyy hh:mm a',
-  }) {
+  String dateWithTime({DateTime? date, String format = 'dd/MM/yyyy hh:mm a'}) {
     DateFormat formatter = DateFormat(format);
     if (date == null) return formatter.format(_today);
     return formatter.format(date);
   }
 
-  // double to formatted string
-  static String doubleToFormattedString({
+  double parseDouble({dynamic value}) {
+    if (value == null) return 0.0;
+    if (value is double) return value;
+    if (value is int) return value.toDouble();
+    if (value is String) {
+      return double.tryParse(value) ?? 0.0;
+    }
+    return 0.0;
+  }
+
+  int parseInt({dynamic value}) {
+    if (value == null) return 0;
+    if (value is int) return value;
+    if (value is double) return value.toInt();
+    if (value is String) {
+      return int.tryParse(value) ?? 0;
+    }
+    return 0;
+  }
+
+  String currency({
     double? value,
     int decimalPlaces = 2,
+    String currency = 'INR',
   }) {
-    if (value == null) return '0.00';
-    return value.toStringAsFixed(decimalPlaces);
+    NumberFormat currencyFormatter = NumberFormat.currency(
+      locale: 'en_IN',
+      symbol: currency,
+      decimalDigits: decimalPlaces,
+    );
+    if (value == null) return currencyFormatter.format(0);
+    return currencyFormatter.format(value);
   }
 
-  static String currency({double? value, int decimalPlaces = 2}) {
-    if (value == null) return '₹0.00';
-    return '₹${value.toStringAsFixed(decimalPlaces)}';
-  }
-
-  static String percentage({double? value, int decimalPlaces = 2}) {
+  String percentage({double? value, int decimalPlaces = 2}) {
     if (value == null) return '0.00%';
     return '${value.toStringAsFixed(decimalPlaces)}%';
   }
 
-  static String timeDuration({int? seconds}) {
-    if (seconds == null) return '00:00';
-    int hours = seconds ~/ 3600;
-    int minutes = (seconds % 3600) ~/ 60;
-    int remainingSeconds = seconds % 60;
-    return '${hours.toString().padLeft(2, '0')}:${minutes.toString().padLeft(2, '0')}:${remainingSeconds.toString().padLeft(2, '0')}';
-  }
-
-  static String timeDurationWithSeconds({int? seconds}) {
+  String timeDurationWithSeconds({int? seconds}) {
     if (seconds == null) return '00:00:00';
     int hours = seconds ~/ 3600;
     int minutes = (seconds % 3600) ~/ 60;
